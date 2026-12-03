@@ -89,6 +89,7 @@ Especificação normativa de pré-implementação para o núcleo Rust, as interf
 - Isolar diferenças de plataforma nos adaptadores. Aplicar `cfg` e `cfg_attr` na menor unidade apropriada. Preservar semântica, parâmetros, nomes, erros e ordem de chamadas entre interfaces tanto quanto possível. Justificar diferenças necessárias. Escolher execução mono ou multithread conforme workload, desempenho e recursos, sem alterar resultados ou exigir multithreading. Detectar recursos opcionais e oferecer fallback seguro quando viável.
 - Fixar no ABI C convenções de chamada, tipos, codificação, retorno e erros, tamanhos, ownership, duração e liberação de buffers. Validar entradas externas, tamanhos, aritmética e precondições antes de alocar ou usar buffers. Impedir unwind Rust através da FFI. Transportar índices e outros valores de precisão arbitrária sem perda em todas as interfaces, inclusive ABI C e WASM. Especificar conversões canônicas e falhas, sem depender do tipo `number` de JavaScript para inteiros que ele não representa exatamente.
 - Os limites de alocação, processamento, entradas e lotes DEVEM ser explícitos e verificados de modo a proteger recursos sem redefinir os resultados de entradas válidas. Nomes concretos, organização física de crates e arquivos, bibliotecas auxiliares/bindings e limites operacionais são decisões de implementação fundamentadas nos targets, nas necessidades e em testes.
+- Cada componente DEVE tratar erros, entradas inválidas e condições excepcionais de modo previsível, seguro e controlado. A falha NÃO DEVE corromper dados, deixar o estado inconsistente, causar bloqueios ou travamentos ou expor informações indevidamente (§6).
 - Documentar todas as funções, métodos, structs, enums, tipos, traits e interfaces públicas com Rustdoc proporcional ao contrato. Cada arquivo DEVE ter cabeçalho funcional adequado ao formato. Comentar pontos críticos e sequências não evidentes com concisão e sem incluir segredos.
 
 ## 6. Segurança operacional e cadeia de fornecimento
@@ -124,7 +125,16 @@ Especificação normativa de pré-implementação para o núcleo Rust, as interf
 - Isolar validação de código não confiável das etapas com permissão de publicação. Conceder permissões mínimas por etapa, restringir deploy a origens autorizadas e promover o artefato que passou na validação. Fixar ações externas por SHA completo de commit e verificar sua procedência. É PROIBIDO publicar credenciais, segredos reais ou dados sensíveis de teste.
 - Documentar **todas as interfaces efetivamente expostas** ao navegador e a consumidores nativos, com nome exato, target, finalidade, funcionamento, quando usar, parâmetros, retornos, erros, precondições, dependências, restrições, ownership e ABI quando aplicáveis e ordem de invocação. Fornecer em Rustdoc e na documentação de integração fluxos completos de geração, conversão bilateral, validação, SSS, recuperação, senhas individuais e em lote com CROP e perfis multirrede individuais e em lote. Usar exemplos exclusivamente sintéticos e reproduzíveis. A UI DEVE orientar os fluxos correspondentes (§8).
 
-## 10. Verificação e bloqueios de entrega
+## 10. Testes automatizados, verificação e bloqueios de entrega
+
+O projeto DEVE implementar e manter testes automatizados para cada funcionalidade e recurso, na extensão técnica e razoavelmente viável. Selecionar métodos proporcionais ao risco e ao comportamento de cada componente, sem impor categorias inaplicáveis ou ferramentas arbitrárias. A suíte DEVE incluir testes unitários, de integração, de propriedades, de regressão, negativos e de fronteira e abranger as dimensões aplicáveis a cada componente.
+
+- **Correção, precisão e funcionamento.** Resultados esperados, determinismo, integridade, consistência, contratos, operações comuns, integrações e fluxos completos.
+- **Robustez e segurança.** Entradas inválidas, limites, casos extremos, usos incomuns, falhas e condições excepcionais, incluindo o tratamento controlado da §5 e as propriedades, restrições e garantias de segurança aplicáveis.
+- **Desempenho e responsividade.** Tempo de processamento, consumo de recursos e escalabilidade em cargas representativas. Detectar bloqueios, travamentos, congelamentos e degradação da interação, especialmente em fluxos da UI que executam WASM. Definir critérios de aceitação mensuráveis conforme o ambiente e a carga.
+- **Detecção proativa.** Procurar regressões, comportamentos inesperados e defeitos potenciais. Complementar a suíte com fuzzing, testes de estresse e benchmarks quando pertinentes.
+
+Manter os testes sincronizados com a implementação e os contratos, executáveis de forma reproduzível e com verificações capazes de detectar regressões. Registrar os insumos e as condições necessários para reproduzir falhas. Detectar falsos positivos e falsos negativos na validação e nas declarações de sucesso. Justificar lacunas de automação e registrar a evidência complementar aplicável. Cobertura quantitativa, isoladamente, é insuficiente para comprovar qualidade ou suficiência.
 
 Antes de declarar a implementação concluída ou publicar um perfil, resolver as pendências materiais aplicáveis e demonstrar os critérios abaixo com evidência reproduzível. O trabalho preparatório segue a §1.
 
@@ -140,7 +150,7 @@ Antes de declarar a implementação concluída ou publicar um perfil, resolver a
 | Segurança e UI | Revisão criptográfica independente antes de recomendar uso em produção. Casos malformados e fuzzing quando aplicável. Verificar operação offline, ausência de exfiltração e persistência indevida, gestão de segredos, responsividade, cancelamento, acessibilidade, mensagens, documentação contextual e links reais. |
 | Distribuição | CI aprovado por target, build limpo e verificável, dependências e recursos necessários, procedência e integridade dos artefatos, documentação de integração, Pages via Actions e Releases correspondentes. |
 
-A validação DEVE incluir testes unitários, de integração, de propriedades, de regressão, negativos e de fronteira. Detectar falsos positivos e falsos negativos na validação e nas declarações de sucesso. É PROIBIDO inferir auditoria, segurança formal, interoperabilidade ou entropia comprovada apenas da compilação ou dos testes. Registrar decisões, fontes, vetores, riscos residuais, evidências e pendências com rastreabilidade. Cada decisão que altere derivação ou interpretação DEVE integrar o contrato e os vetores da versão antes da publicação.
+É PROIBIDO inferir auditoria, segurança formal, interoperabilidade ou entropia comprovada apenas da compilação ou dos testes. Registrar decisões, fontes, vetores, riscos residuais, evidências e pendências com rastreabilidade. Cada decisão que altere derivação ou interpretação DEVE integrar o contrato e os vetores da versão antes da publicação.
 
 ## 11. Pendências
 
