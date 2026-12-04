@@ -12,6 +12,8 @@ Especificação normativa de pré-implementação do núcleo criptográfico mnem
 | [Estrutura do repositório](repositorio.md) | [Separação Núcleo/UI](repositorio.md#r-01), organização, dependências, builds e distribuição. |
 | [Verificação](verificacao.md) | [Testes automatizados](verificacao.md#v-01), evidências de entrega e integridade documental. |
 
+**Avaliações técnicas informativas.** [Diceware de 30 palavras, usabilidade e segurança até 2056](avaliacoes/diceware-30-palavras.md).
+
 <a id="pendencias-tecnicas"></a>
 ## Pendências técnicas
 
