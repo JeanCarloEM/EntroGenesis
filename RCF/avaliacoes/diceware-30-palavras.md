@@ -2,6 +2,8 @@
 
 Parecer informativo sobre o anexo *Avaliação técnica: frase Diceware de 30 palavras até 2056 sob IA quântica*, de 4 de dezembro de 2026. A referência é a especificação de pré-implementação do EntroGenesis, revisão `336b915`. [Índice do RCF](../README.md)
 
+**Decisão posterior.** O projeto adotou ambos os perfis. Os requisitos vigentes estão nos [fundamentos do RCF](../fundamentos.md#f-02).
+
 ## Parecer
 
 **Aprovação parcial.** Trinta palavras sorteadas de forma independente, uniforme e secreta na lista longa da EFF oferecem ampla margem contra busca genérica idealizada. Aprovo as propostas de custódia offline, verificação de restauração, separação de domínios e versionamento, respeitados os contratos atuais. **Recomendo manter 40 palavras como segredo-mestre.** Trinta reduzem o trabalho manual, ficam necessariamente abaixo da meta fundacional de 512 bits reais de min-entropia e ainda carecem de evidência de recuperação humana suficientemente melhor para justificar rever essa meta. [RCF F-02, segredo-mestre](../fundamentos.md#f-02), [F-03, entropia](../fundamentos.md#f-03)
