@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="56.49 86.36 584 584" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Símbolo monocromático EntroGenesis</title>
+  <desc id="descricao">Contornos do símbolo da marca em uma única cor, em composição quadrada.</desc>
+  <g id="simbolo">
+    <path fill="currentColor" d="M347.28 262.1H503.84V328.1H399.02V382.13H503.84V447.61H347.28V388.78H295.95V494.62H187.49V434.59H239.98V314.75H347.28Z"/>
+    <g fill="currentColor">
+      <rect x="103.07" y="434.59" width="72.04" height="60.03"/>
+      <rect x="516.45" y="262.1" width="77.47" height="66"/>
+      <rect x="516.45" y="382.13" width="77.47" height="65.48"/>
+    </g>
+  </g>
+</svg>
